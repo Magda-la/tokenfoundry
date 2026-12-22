@@ -1,0 +1,1 @@
+{"id":"espocrm.relationships","version":"1.0.0","entry":"connectors/espocrm.py","operations":["read"],"transport":"injected-get","max_rows":250}

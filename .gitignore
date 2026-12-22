@@ -1,0 +1,10 @@
+/target/
+/.venv/
+__pycache__/
+.env*
+*.pem
+*.key
+*.log
+.DS_Store
+.okf/
+/private/

@@ -1,0 +1,1705 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Tool marketplace • TokenFoundry</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#182137;font:15px/1.5 system-ui}main,header>div{max-width:1200px;margin:auto;padding:26px clamp(16px,4vw,48px)}header{background:radial-gradient(ellipse at top right,#334477,transparent 65%),#10182c;color:white}nav,section,article,summary{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}nav{font-weight:700}nav b{color:#88ead9;letter-spacing:2px;font:12px monospace}h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.045em;margin:26px 0 4px;line-height:1.15}p{margin:6px 0 20px;color:#c9d6ec}input,select,button{font:inherit;border:1px solid #d8deea;background:white;color:#182137;border-radius:9px;padding:11px 14px;max-width:100%}button,select,summary{cursor:pointer}input{flex:2 1 250px;min-width:0}select{flex:1 1 190px}button:hover,summary:hover{color:#5143bb}article{margin-bottom:18px;font-size:14px}article button{padding:5px 12px}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,307px),1fr));gap:16px;align-items:start}details{background:white;border:1px solid #dfe3ed;border-radius:15px;overflow:hidden;box-shadow:0 3px 12px #1c295606}details[open]{border-color:#7767d8}summary{padding:19px;display:block;list-style:none}summary::-webkit-details-marker{display:none}summary b{float:right;color:#46399e;background:#f1efff;padding:3px 9px;border-radius:15px;font-size:12px}small{font-size:12px;color:#53617a}h2{margin:6px 0;font-size:20px;letter-spacing:-.03em}summary span{font-size:14px;color:#53617a}aside{border-top:1px solid #e3e6ef;padding:15px 19px;overflow-wrap:anywhere;font-size:14px}code{font-size:12px;color:#374366;display:block;padding:8px 0;user-select:all}a{color:#5846b6}aside button{font-size:12px;padding:5px 9px;margin-right:10px}strong{color:#086859;font-size:12px}footer{padding:28px 0;color:#566077;font-size:13px}
+</style><header><div><nav>◈ TokenFoundry <b>CORE / READ ONLY</b></nav><h1>Tool marketplace</h1><p id="stats"></p><section><input id="q" type="search" placeholder="Search apps, tasks or fields" aria-label="Search"><select id="cat" aria-label="Category"><option value="">All categories</option></select><select id="mode" aria-label="Examples"><option value="">All tools</option><option value="demo">Public demos</option></select></section></div></header><main><article><output id="count" aria-live="polite"></output><button id="reset">Clear filters</button></article><div id="grid"></div><footer>Offline catalogue. No credentials or account connections. Run commands from the Core checkout using Python 3.12+. Public demos make a live GET request.</footer></main>
+<script type="application/json" id="catalogue">[
+  {
+    "id": "github_repo",
+    "app": "GitHub",
+    "category": "Development",
+    "title": "Repository visibility and stars",
+    "origin": "api.github.com",
+    "access": "Public or fine-grained token with resource read access",
+    "docs": "https://docs.github.com/en/rest",
+    "path": "/repos/{owner}/{repo}",
+    "identity": "full_name",
+    "match": "{owner}/{repo}",
+    "fields": [
+      "full_name",
+      "private",
+      "stargazers_count"
+    ],
+    "query": [],
+    "inputs": [
+      "owner",
+      "repo"
+    ],
+    "method": "GET",
+    "route": "/v1/github-repo",
+    "demo": true
+  },
+  {
+    "id": "github_issue",
+    "app": "GitHub",
+    "category": "Development",
+    "title": "Issue or pull request status",
+    "origin": "api.github.com",
+    "access": "Public or fine-grained token with resource read access",
+    "docs": "https://docs.github.com/en/rest",
+    "path": "/repos/{owner}/{repo}/issues/{number}",
+    "identity": "number",
+    "match": "{number}",
+    "fields": [
+      "number",
+      "title",
+      "state",
+      "comments"
+    ],
+    "query": [],
+    "inputs": [
+      "number",
+      "owner",
+      "repo"
+    ],
+    "method": "GET",
+    "route": "/v1/github-issue",
+    "demo": true
+  },
+  {
+    "id": "github_pull",
+    "app": "GitHub",
+    "category": "Development",
+    "title": "Pull request merge status",
+    "origin": "api.github.com",
+    "access": "Public or fine-grained token with resource read access",
+    "docs": "https://docs.github.com/en/rest",
+    "path": "/repos/{owner}/{repo}/pulls/{number}",
+    "identity": "number",
+    "match": "{number}",
+    "fields": [
+      "number",
+      "title",
+      "state",
+      "merged",
+      "draft"
+    ],
+    "query": [],
+    "inputs": [
+      "number",
+      "owner",
+      "repo"
+    ],
+    "method": "GET",
+    "route": "/v1/github-pull",
+    "demo": true
+  },
+  {
+    "id": "github_run",
+    "app": "GitHub",
+    "category": "Development",
+    "title": "Actions workflow result",
+    "origin": "api.github.com",
+    "access": "Public or fine-grained token with resource read access",
+    "docs": "https://docs.github.com/en/rest",
+    "path": "/repos/{owner}/{repo}/actions/runs/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "status",
+      "conclusion",
+      "run_number"
+    ],
+    "query": [],
+    "inputs": [
+      "id",
+      "owner",
+      "repo"
+    ],
+    "method": "GET",
+    "route": "/v1/github-run",
+    "demo": false
+  },
+  {
+    "id": "github_release",
+    "app": "GitHub",
+    "category": "Development",
+    "title": "Release by numeric ID",
+    "origin": "api.github.com",
+    "access": "Public or fine-grained token with resource read access",
+    "docs": "https://docs.github.com/en/rest",
+    "path": "/repos/{owner}/{repo}/releases/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "tag_name",
+      "draft",
+      "prerelease"
+    ],
+    "query": [],
+    "inputs": [
+      "id",
+      "owner",
+      "repo"
+    ],
+    "method": "GET",
+    "route": "/v1/github-release",
+    "demo": false
+  },
+  {
+    "id": "gitlab_project",
+    "app": "GitLab",
+    "category": "Development",
+    "title": "Project and visibility",
+    "origin": "gitlab.com",
+    "access": "Public or read_api token",
+    "docs": "https://docs.gitlab.com/api/",
+    "path": "/api/v4/projects/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "path_with_namespace",
+      "visibility",
+      "star_count"
+    ],
+    "query": [],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/gitlab-project",
+    "demo": true
+  },
+  {
+    "id": "gitlab_issue",
+    "app": "GitLab",
+    "category": "Development",
+    "title": "Project issue status",
+    "origin": "gitlab.com",
+    "access": "Public or read_api token",
+    "docs": "https://docs.gitlab.com/api/",
+    "path": "/api/v4/projects/{project}/issues/{iid}",
+    "identity": "iid",
+    "match": "{iid}",
+    "fields": [
+      "iid",
+      "title",
+      "state"
+    ],
+    "query": [],
+    "inputs": [
+      "iid",
+      "project"
+    ],
+    "method": "GET",
+    "route": "/v1/gitlab-issue",
+    "demo": true
+  },
+  {
+    "id": "gitlab_merge",
+    "app": "GitLab",
+    "category": "Development",
+    "title": "Merge request status",
+    "origin": "gitlab.com",
+    "access": "Public or read_api token",
+    "docs": "https://docs.gitlab.com/api/",
+    "path": "/api/v4/projects/{project}/merge_requests/{iid}",
+    "identity": "iid",
+    "match": "{iid}",
+    "fields": [
+      "iid",
+      "title",
+      "state",
+      "draft"
+    ],
+    "query": [],
+    "inputs": [
+      "iid",
+      "project"
+    ],
+    "method": "GET",
+    "route": "/v1/gitlab-merge",
+    "demo": true
+  },
+  {
+    "id": "gitlab_pipeline",
+    "app": "GitLab",
+    "category": "Development",
+    "title": "Pipeline status",
+    "origin": "gitlab.com",
+    "access": "Public or read_api token",
+    "docs": "https://docs.gitlab.com/api/",
+    "path": "/api/v4/projects/{project}/pipelines/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "status",
+      "ref",
+      "sha"
+    ],
+    "query": [],
+    "inputs": [
+      "id",
+      "project"
+    ],
+    "method": "GET",
+    "route": "/v1/gitlab-pipeline",
+    "demo": false
+  },
+  {
+    "id": "pypi_package",
+    "app": "PyPI",
+    "category": "Development",
+    "title": "Python package and latest version",
+    "origin": "pypi.org",
+    "access": "Public",
+    "docs": "https://docs.pypi.org/api/json/",
+    "path": "/pypi/{name}/json",
+    "identity": "info.name",
+    "match": "{name}",
+    "fields": [
+      "info.name",
+      "info.version",
+      "info.requires_python"
+    ],
+    "query": [],
+    "inputs": [
+      "name"
+    ],
+    "method": "GET",
+    "route": "/v1/pypi-package",
+    "demo": true
+  },
+  {
+    "id": "npm_latest",
+    "app": "npm",
+    "category": "Development",
+    "title": "Latest package release",
+    "origin": "registry.npmjs.org",
+    "access": "Public, unscoped packages",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md",
+    "path": "/{name}/latest",
+    "identity": "name",
+    "match": "{name}",
+    "fields": [
+      "name",
+      "version",
+      "license"
+    ],
+    "query": [],
+    "inputs": [
+      "name"
+    ],
+    "method": "GET",
+    "route": "/v1/npm-latest",
+    "demo": true
+  },
+  {
+    "id": "crates_package",
+    "app": "crates.io",
+    "category": "Development",
+    "title": "Rust crate version and downloads",
+    "origin": "crates.io",
+    "access": "Public; identify your client",
+    "docs": "https://crates.io/data-access",
+    "path": "/api/v1/crates/{name}",
+    "identity": "crate.id",
+    "match": "{name}",
+    "fields": [
+      "crate.id",
+      "crate.max_version",
+      "crate.downloads"
+    ],
+    "query": [],
+    "inputs": [
+      "name"
+    ],
+    "method": "GET",
+    "route": "/v1/crates-package",
+    "demo": true
+  },
+  {
+    "id": "docker_image",
+    "app": "Docker Hub",
+    "category": "Development",
+    "title": "Image repository statistics",
+    "origin": "hub.docker.com",
+    "access": "Public or repository read token",
+    "docs": "https://docs.docker.com/reference/api/hub/latest/",
+    "path": "/v2/repositories/{namespace}/{name}/",
+    "identity": "name",
+    "match": "{name}",
+    "fields": [
+      "name",
+      "namespace",
+      "pull_count",
+      "star_count"
+    ],
+    "query": [],
+    "inputs": [
+      "name",
+      "namespace"
+    ],
+    "method": "GET",
+    "route": "/v1/docker-image",
+    "demo": true
+  },
+  {
+    "id": "docker_tag",
+    "app": "Docker Hub",
+    "category": "Development",
+    "title": "Image tag status",
+    "origin": "hub.docker.com",
+    "access": "Public or repository read token",
+    "docs": "https://docs.docker.com/reference/api/hub/latest/",
+    "path": "/v2/repositories/{namespace}/{repo}/tags/{tag}/",
+    "identity": "name",
+    "match": "{tag}",
+    "fields": [
+      "name",
+      "last_updated",
+      "full_size"
+    ],
+    "query": [],
+    "inputs": [
+      "namespace",
+      "repo",
+      "tag"
+    ],
+    "method": "GET",
+    "route": "/v1/docker-tag",
+    "demo": true
+  },
+  {
+    "id": "outlook_message",
+    "app": "Outlook",
+    "category": "Microsoft 365",
+    "title": "Email subject and read state",
+    "origin": "graph.microsoft.com",
+    "access": "Delegated Mail.ReadBasic",
+    "docs": "https://learn.microsoft.com/graph/api/overview",
+    "path": "/v1.0/me/messages/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "subject",
+      "isRead",
+      "receivedDateTime"
+    ],
+    "query": [
+      [
+        "$select",
+        "id,subject,isRead,receivedDateTime"
+      ]
+    ],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/outlook-message",
+    "demo": false
+  },
+  {
+    "id": "outlook_folder",
+    "app": "Outlook",
+    "category": "Microsoft 365",
+    "title": "Mail folder counts",
+    "origin": "graph.microsoft.com",
+    "access": "Delegated Mail.ReadBasic",
+    "docs": "https://learn.microsoft.com/graph/api/overview",
+    "path": "/v1.0/me/mailFolders/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "displayName",
+      "totalItemCount",
+      "unreadItemCount"
+    ],
+    "query": [],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/outlook-folder",
+    "demo": false
+  },
+  {
+    "id": "calendar_event",
+    "app": "Outlook Calendar",
+    "category": "Microsoft 365",
+    "title": "Event subject and start time",
+    "origin": "graph.microsoft.com",
+    "access": "Delegated Calendars.ReadBasic",
+    "docs": "https://learn.microsoft.com/graph/api/overview",
+    "path": "/v1.0/me/events/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "subject",
+      "start.dateTime",
+      "start.timeZone",
+      "isCancelled"
+    ],
+    "query": [
+      [
+        "$select",
+        "id,subject,start,isCancelled"
+      ]
+    ],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/calendar-event",
+    "demo": false
+  },
+  {
+    "id": "onedrive_item",
+    "app": "OneDrive",
+    "category": "Microsoft 365",
+    "title": "File name, size and modification date",
+    "origin": "graph.microsoft.com",
+    "access": "Delegated Files.Read",
+    "docs": "https://learn.microsoft.com/graph/api/overview",
+    "path": "/v1.0/me/drive/items/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "name",
+      "size",
+      "lastModifiedDateTime"
+    ],
+    "query": [
+      [
+        "$select",
+        "id,name,size,lastModifiedDateTime"
+      ]
+    ],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/onedrive-item",
+    "demo": false
+  },
+  {
+    "id": "sharepoint_list",
+    "app": "SharePoint",
+    "category": "Microsoft 365",
+    "title": "List name and creation date",
+    "origin": "graph.microsoft.com",
+    "access": "Delegated Sites.Read.All",
+    "docs": "https://learn.microsoft.com/graph/api/overview",
+    "path": "/v1.0/sites/{site}/lists/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "displayName",
+      "createdDateTime"
+    ],
+    "query": [],
+    "inputs": [
+      "id",
+      "site"
+    ],
+    "method": "GET",
+    "route": "/v1/sharepoint-list",
+    "demo": false
+  },
+  {
+    "id": "sharepoint_item",
+    "app": "SharePoint",
+    "category": "Microsoft 365",
+    "title": "List item timestamps",
+    "origin": "graph.microsoft.com",
+    "access": "Delegated Sites.Read.All",
+    "docs": "https://learn.microsoft.com/graph/api/overview",
+    "path": "/v1.0/sites/{site}/lists/{list}/items/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "createdDateTime",
+      "lastModifiedDateTime"
+    ],
+    "query": [],
+    "inputs": [
+      "id",
+      "list",
+      "site"
+    ],
+    "method": "GET",
+    "route": "/v1/sharepoint-item",
+    "demo": false
+  },
+  {
+    "id": "teams_channel",
+    "app": "Microsoft Teams",
+    "category": "Microsoft 365",
+    "title": "Channel name and membership type",
+    "origin": "graph.microsoft.com",
+    "access": "Delegated Channel.ReadBasic.All",
+    "docs": "https://learn.microsoft.com/graph/api/overview",
+    "path": "/v1.0/teams/{team}/channels/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "displayName",
+      "membershipType"
+    ],
+    "query": [],
+    "inputs": [
+      "id",
+      "team"
+    ],
+    "method": "GET",
+    "route": "/v1/teams-channel",
+    "demo": false
+  },
+  {
+    "id": "todo_list",
+    "app": "Microsoft To Do",
+    "category": "Microsoft 365",
+    "title": "Task list name",
+    "origin": "graph.microsoft.com",
+    "access": "Delegated Tasks.Read",
+    "docs": "https://learn.microsoft.com/graph/api/overview",
+    "path": "/v1.0/me/todo/lists/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "displayName"
+    ],
+    "query": [],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/todo-list",
+    "demo": false
+  },
+  {
+    "id": "todo_task",
+    "app": "Microsoft To Do",
+    "category": "Microsoft 365",
+    "title": "Task priority and completion state",
+    "origin": "graph.microsoft.com",
+    "access": "Delegated Tasks.Read",
+    "docs": "https://learn.microsoft.com/graph/api/overview",
+    "path": "/v1.0/me/todo/lists/{list}/tasks/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "title",
+      "importance",
+      "status"
+    ],
+    "query": [],
+    "inputs": [
+      "id",
+      "list"
+    ],
+    "method": "GET",
+    "route": "/v1/todo-task",
+    "demo": false
+  },
+  {
+    "id": "planner_task",
+    "app": "Microsoft Planner",
+    "category": "Microsoft 365",
+    "title": "Task completion percentage",
+    "origin": "graph.microsoft.com",
+    "access": "Delegated Tasks.Read",
+    "docs": "https://learn.microsoft.com/graph/api/overview",
+    "path": "/v1.0/planner/tasks/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "title",
+      "percentComplete"
+    ],
+    "query": [],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/planner-task",
+    "demo": false
+  },
+  {
+    "id": "planner_plan",
+    "app": "Microsoft Planner",
+    "category": "Microsoft 365",
+    "title": "Plan title",
+    "origin": "graph.microsoft.com",
+    "access": "Delegated Tasks.Read",
+    "docs": "https://learn.microsoft.com/graph/api/overview",
+    "path": "/v1.0/planner/plans/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "title"
+    ],
+    "query": [],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/planner-plan",
+    "demo": false
+  },
+  {
+    "id": "drive_file",
+    "app": "Google Drive",
+    "category": "Google Workspace",
+    "title": "File metadata without contents",
+    "origin": "www.googleapis.com",
+    "access": "OAuth drive.metadata.readonly",
+    "docs": "https://developers.google.com/workspace/drive/api/reference/rest/v3/files/get",
+    "path": "/drive/v3/files/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "name",
+      "mimeType",
+      "modifiedTime"
+    ],
+    "query": [
+      [
+        "fields",
+        "id,name,mimeType,modifiedTime"
+      ]
+    ],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/drive-file",
+    "demo": false
+  },
+  {
+    "id": "gmail_message",
+    "app": "Gmail",
+    "category": "Google Workspace",
+    "title": "Message and thread IDs",
+    "origin": "gmail.googleapis.com",
+    "access": "OAuth gmail.metadata",
+    "docs": "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/get",
+    "path": "/gmail/v1/users/me/messages/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "threadId"
+    ],
+    "query": [
+      [
+        "format",
+        "minimal"
+      ]
+    ],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/gmail-message",
+    "demo": false
+  },
+  {
+    "id": "gmail_label",
+    "app": "Gmail",
+    "category": "Google Workspace",
+    "title": "Label name and type",
+    "origin": "gmail.googleapis.com",
+    "access": "OAuth gmail.metadata",
+    "docs": "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/get",
+    "path": "/gmail/v1/users/me/labels/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "name",
+      "type"
+    ],
+    "query": [],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/gmail-label",
+    "demo": false
+  },
+  {
+    "id": "gcal_event",
+    "app": "Google Calendar",
+    "category": "Google Workspace",
+    "title": "Calendar event status",
+    "origin": "www.googleapis.com",
+    "access": "OAuth calendar.readonly",
+    "docs": "https://developers.google.com/workspace/calendar/api/v3/reference",
+    "path": "/calendar/v3/calendars/{calendar}/events/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "status",
+      "updated"
+    ],
+    "query": [],
+    "inputs": [
+      "calendar",
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/gcal-event",
+    "demo": false
+  },
+  {
+    "id": "sheets_book",
+    "app": "Google Sheets",
+    "category": "Google Workspace",
+    "title": "Workbook title and locale",
+    "origin": "sheets.googleapis.com",
+    "access": "OAuth spreadsheets.readonly",
+    "docs": "https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets/get",
+    "path": "/v4/spreadsheets/{id}",
+    "identity": "spreadsheetId",
+    "match": "{id}",
+    "fields": [
+      "spreadsheetId",
+      "properties.title",
+      "properties.locale"
+    ],
+    "query": [
+      [
+        "fields",
+        "spreadsheetId,properties(title,locale)"
+      ]
+    ],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/sheets-book",
+    "demo": false
+  },
+  {
+    "id": "docs_document",
+    "app": "Google Docs",
+    "category": "Google Workspace",
+    "title": "Document title",
+    "origin": "docs.googleapis.com",
+    "access": "OAuth documents.readonly",
+    "docs": "https://developers.google.com/workspace/docs/api/reference/rest/v1/documents/get",
+    "path": "/v1/documents/{id}",
+    "identity": "documentId",
+    "match": "{id}",
+    "fields": [
+      "documentId",
+      "title"
+    ],
+    "query": [
+      [
+        "fields",
+        "documentId,title"
+      ]
+    ],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/docs-document",
+    "demo": false
+  },
+  {
+    "id": "slides_deck",
+    "app": "Google Slides",
+    "category": "Google Workspace",
+    "title": "Presentation title",
+    "origin": "slides.googleapis.com",
+    "access": "OAuth presentations.readonly",
+    "docs": "https://developers.google.com/workspace/slides/api/reference/rest/v1/presentations/get",
+    "path": "/v1/presentations/{id}",
+    "identity": "presentationId",
+    "match": "{id}",
+    "fields": [
+      "presentationId",
+      "title"
+    ],
+    "query": [
+      [
+        "fields",
+        "presentationId,title"
+      ]
+    ],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/slides-deck",
+    "demo": false
+  },
+  {
+    "id": "gtasks_task",
+    "app": "Google Tasks",
+    "category": "Google Workspace",
+    "title": "Task title and status",
+    "origin": "tasks.googleapis.com",
+    "access": "OAuth tasks.readonly",
+    "docs": "https://developers.google.com/workspace/tasks/reference/rest",
+    "path": "/tasks/v1/lists/{list}/tasks/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "title",
+      "status",
+      "updated"
+    ],
+    "query": [],
+    "inputs": [
+      "id",
+      "list"
+    ],
+    "method": "GET",
+    "route": "/v1/gtasks-task",
+    "demo": false
+  },
+  {
+    "id": "jira_issue",
+    "app": "Jira Cloud",
+    "category": "Projects and collaboration",
+    "title": "Issue summary and workflow state",
+    "origin": "{tenant}.atlassian.net",
+    "access": "Site API token with browse access",
+    "docs": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/",
+    "path": "/rest/api/3/issue/{key}",
+    "identity": "key",
+    "match": "{key}",
+    "fields": [
+      "key",
+      "fields.summary",
+      "fields.status.name"
+    ],
+    "query": [
+      [
+        "fields",
+        "summary,status"
+      ]
+    ],
+    "inputs": [
+      "key"
+    ],
+    "method": "GET",
+    "route": "/v1/jira-issue",
+    "demo": false
+  },
+  {
+    "id": "jira_project",
+    "app": "Jira Cloud",
+    "category": "Projects and collaboration",
+    "title": "Project by key",
+    "origin": "{tenant}.atlassian.net",
+    "access": "Site API token with browse access",
+    "docs": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/",
+    "path": "/rest/api/3/project/{key}",
+    "identity": "key",
+    "match": "{key}",
+    "fields": [
+      "key",
+      "name",
+      "projectTypeKey"
+    ],
+    "query": [],
+    "inputs": [
+      "key"
+    ],
+    "method": "GET",
+    "route": "/v1/jira-project",
+    "demo": false
+  },
+  {
+    "id": "confluence_page",
+    "app": "Confluence Cloud",
+    "category": "Projects and collaboration",
+    "title": "Page status and version",
+    "origin": "{tenant}.atlassian.net",
+    "access": "Site API token with view access",
+    "docs": "https://developer.atlassian.com/cloud/confluence/rest/v2/",
+    "path": "/wiki/api/v2/pages/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "title",
+      "status",
+      "version.number"
+    ],
+    "query": [],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/confluence-page",
+    "demo": false
+  },
+  {
+    "id": "confluence_space",
+    "app": "Confluence Cloud",
+    "category": "Projects and collaboration",
+    "title": "Space name and key",
+    "origin": "{tenant}.atlassian.net",
+    "access": "Site API token with view access",
+    "docs": "https://developer.atlassian.com/cloud/confluence/rest/v2/",
+    "path": "/wiki/api/v2/spaces/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "name",
+      "key"
+    ],
+    "query": [],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/confluence-space",
+    "demo": false
+  },
+  {
+    "id": "asana_task",
+    "app": "Asana",
+    "category": "Projects and collaboration",
+    "title": "Task completion",
+    "origin": "app.asana.com",
+    "access": "OAuth tasks:read or projects:read",
+    "docs": "https://developers.asana.com/reference",
+    "path": "/api/1.0/tasks/{id}",
+    "identity": "data.gid",
+    "match": "{id}",
+    "fields": [
+      "data.gid",
+      "data.name",
+      "data.completed"
+    ],
+    "query": [
+      [
+        "opt_fields",
+        "name,completed"
+      ]
+    ],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/asana-task",
+    "demo": false
+  },
+  {
+    "id": "asana_project",
+    "app": "Asana",
+    "category": "Projects and collaboration",
+    "title": "Project archive state",
+    "origin": "app.asana.com",
+    "access": "OAuth tasks:read or projects:read",
+    "docs": "https://developers.asana.com/reference",
+    "path": "/api/1.0/projects/{id}",
+    "identity": "data.gid",
+    "match": "{id}",
+    "fields": [
+      "data.gid",
+      "data.name",
+      "data.archived"
+    ],
+    "query": [
+      [
+        "opt_fields",
+        "name,archived"
+      ]
+    ],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/asana-project",
+    "demo": false
+  },
+  {
+    "id": "trello_card",
+    "app": "Trello",
+    "category": "Projects and collaboration",
+    "title": "Card name and closed status",
+    "origin": "api.trello.com",
+    "access": "OAuth header with read scope",
+    "docs": "https://developer.atlassian.com/cloud/trello/rest/",
+    "path": "/1/cards/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "name",
+      "closed"
+    ],
+    "query": [
+      [
+        "fields",
+        "name,closed"
+      ]
+    ],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/trello-card",
+    "demo": false
+  },
+  {
+    "id": "trello_list",
+    "app": "Trello",
+    "category": "Projects and collaboration",
+    "title": "List name and closed status",
+    "origin": "api.trello.com",
+    "access": "OAuth header with read scope",
+    "docs": "https://developer.atlassian.com/cloud/trello/rest/",
+    "path": "/1/lists/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "name",
+      "closed"
+    ],
+    "query": [
+      [
+        "fields",
+        "name,closed"
+      ]
+    ],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/trello-list",
+    "demo": false
+  },
+  {
+    "id": "trello_board",
+    "app": "Trello",
+    "category": "Projects and collaboration",
+    "title": "Board name and closed status",
+    "origin": "api.trello.com",
+    "access": "OAuth header with read scope",
+    "docs": "https://developer.atlassian.com/cloud/trello/rest/",
+    "path": "/1/boards/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "name",
+      "closed"
+    ],
+    "query": [
+      [
+        "fields",
+        "name,closed"
+      ]
+    ],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/trello-board",
+    "demo": false
+  },
+  {
+    "id": "clickup_task",
+    "app": "ClickUp",
+    "category": "Projects and collaboration",
+    "title": "Task name and status",
+    "origin": "api.clickup.com",
+    "access": "Authorised workspace token",
+    "docs": "https://developer.clickup.com/reference",
+    "path": "/api/v2/task/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "name",
+      "status.status"
+    ],
+    "query": [],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/clickup-task",
+    "demo": false
+  },
+  {
+    "id": "clickup_list",
+    "app": "ClickUp",
+    "category": "Projects and collaboration",
+    "title": "List name",
+    "origin": "api.clickup.com",
+    "access": "Authorised workspace token",
+    "docs": "https://developer.clickup.com/reference",
+    "path": "/api/v2/list/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "name"
+    ],
+    "query": [],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/clickup-list",
+    "demo": false
+  },
+  {
+    "id": "notion_page",
+    "app": "Notion",
+    "category": "Projects and collaboration",
+    "title": "Page timestamps",
+    "origin": "api.notion.com",
+    "access": "Read content integration plus Notion-Version header",
+    "docs": "https://developers.notion.com/reference/retrieve-a-page",
+    "path": "/v1/pages/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "created_time",
+      "last_edited_time"
+    ],
+    "query": [],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/notion-page",
+    "demo": false
+  },
+  {
+    "id": "slack_channel",
+    "app": "Slack",
+    "category": "Projects and collaboration",
+    "title": "Public channel status",
+    "origin": "slack.com",
+    "access": "OAuth channels:read for public channels",
+    "docs": "https://docs.slack.dev/reference/methods/conversations.info/",
+    "path": "/api/conversations.info",
+    "identity": "channel.id",
+    "match": "{id}",
+    "fields": [
+      "channel.id",
+      "channel.name",
+      "channel.is_archived"
+    ],
+    "query": [
+      [
+        "channel",
+        "{id}"
+      ]
+    ],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/slack-channel",
+    "demo": false
+  },
+  {
+    "id": "hubspot_deal",
+    "app": "HubSpot",
+    "category": "Customers and commerce",
+    "title": "Deal properties",
+    "origin": "api.hubapi.com",
+    "access": "CRM object read scope for the selected type",
+    "docs": "https://developers.hubspot.com/docs/api-reference/crm-objects-v3/guide",
+    "path": "/crm/v3/objects/deals/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "properties.dealname",
+      "properties.dealstage"
+    ],
+    "query": [
+      [
+        "properties",
+        "dealname,dealstage"
+      ]
+    ],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/hubspot-deal",
+    "demo": false
+  },
+  {
+    "id": "hubspot_company",
+    "app": "HubSpot",
+    "category": "Customers and commerce",
+    "title": "Company properties",
+    "origin": "api.hubapi.com",
+    "access": "CRM object read scope for the selected type",
+    "docs": "https://developers.hubspot.com/docs/api-reference/crm-objects-v3/guide",
+    "path": "/crm/v3/objects/companies/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "properties.name",
+      "properties.domain"
+    ],
+    "query": [
+      [
+        "properties",
+        "name,domain"
+      ]
+    ],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/hubspot-company",
+    "demo": false
+  },
+  {
+    "id": "hubspot_ticket",
+    "app": "HubSpot",
+    "category": "Customers and commerce",
+    "title": "Ticket properties",
+    "origin": "api.hubapi.com",
+    "access": "CRM object read scope for the selected type",
+    "docs": "https://developers.hubspot.com/docs/api-reference/crm-objects-v3/guide",
+    "path": "/crm/v3/objects/tickets/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "properties.subject",
+      "properties.hs_pipeline_stage"
+    ],
+    "query": [
+      [
+        "properties",
+        "subject,hs_pipeline_stage"
+      ]
+    ],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/hubspot-ticket",
+    "demo": false
+  },
+  {
+    "id": "zendesk_ticket",
+    "app": "Zendesk",
+    "category": "Customers and commerce",
+    "title": "Ticket status and priority",
+    "origin": "{tenant}.zendesk.com",
+    "access": "OAuth read with ticket or organisation access",
+    "docs": "https://developer.zendesk.com/api-reference/ticketing/",
+    "path": "/api/v2/tickets/{id}.json",
+    "identity": "ticket.id",
+    "match": "{id}",
+    "fields": [
+      "ticket.id",
+      "ticket.status",
+      "ticket.priority"
+    ],
+    "query": [],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/zendesk-ticket",
+    "demo": false
+  },
+  {
+    "id": "zendesk_org",
+    "app": "Zendesk",
+    "category": "Customers and commerce",
+    "title": "Organisation name",
+    "origin": "{tenant}.zendesk.com",
+    "access": "OAuth read with ticket or organisation access",
+    "docs": "https://developer.zendesk.com/api-reference/ticketing/",
+    "path": "/api/v2/organizations/{id}.json",
+    "identity": "organization.id",
+    "match": "{id}",
+    "fields": [
+      "organization.id",
+      "organization.name"
+    ],
+    "query": [],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/zendesk-org",
+    "demo": false
+  },
+  {
+    "id": "freshdesk_ticket",
+    "app": "Freshdesk",
+    "category": "Customers and commerce",
+    "title": "Ticket status and priority codes",
+    "origin": "{tenant}.freshdesk.com",
+    "access": "Agent API key with read access",
+    "docs": "https://developers.freshdesk.com/api/",
+    "path": "/api/v2/tickets/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "status",
+      "priority"
+    ],
+    "query": [],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/freshdesk-ticket",
+    "demo": false
+  },
+  {
+    "id": "stripe_invoice",
+    "app": "Stripe",
+    "category": "Customers and commerce",
+    "title": "Invoice status and amount due",
+    "origin": "api.stripe.com",
+    "access": "Restricted key, read only for selected resource",
+    "docs": "https://docs.stripe.com/api",
+    "path": "/v1/invoices/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "status",
+      "amount_due",
+      "currency"
+    ],
+    "query": [],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/stripe-invoice",
+    "demo": false
+  },
+  {
+    "id": "stripe_payment",
+    "app": "Stripe",
+    "category": "Customers and commerce",
+    "title": "Payment intent amount and status",
+    "origin": "api.stripe.com",
+    "access": "Restricted key, read only for selected resource",
+    "docs": "https://docs.stripe.com/api",
+    "path": "/v1/payment_intents/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "status",
+      "amount",
+      "currency"
+    ],
+    "query": [],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/stripe-payment",
+    "demo": false
+  },
+  {
+    "id": "stripe_refund",
+    "app": "Stripe",
+    "category": "Customers and commerce",
+    "title": "Refund status and amount",
+    "origin": "api.stripe.com",
+    "access": "Restricted key, read only for selected resource",
+    "docs": "https://docs.stripe.com/api",
+    "path": "/v1/refunds/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "status",
+      "amount",
+      "currency"
+    ],
+    "query": [],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/stripe-refund",
+    "demo": false
+  },
+  {
+    "id": "stripe_subscription",
+    "app": "Stripe",
+    "category": "Customers and commerce",
+    "title": "Subscription status",
+    "origin": "api.stripe.com",
+    "access": "Restricted key, read only for selected resource",
+    "docs": "https://docs.stripe.com/api",
+    "path": "/v1/subscriptions/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "status",
+      "cancel_at_period_end"
+    ],
+    "query": [],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/stripe-subscription",
+    "demo": false
+  },
+  {
+    "id": "stripe_product",
+    "app": "Stripe",
+    "category": "Customers and commerce",
+    "title": "Product name and active flag",
+    "origin": "api.stripe.com",
+    "access": "Restricted key, read only for selected resource",
+    "docs": "https://docs.stripe.com/api",
+    "path": "/v1/products/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "name",
+      "active"
+    ],
+    "query": [],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/stripe-product",
+    "demo": false
+  },
+  {
+    "id": "airtable_record",
+    "app": "Airtable",
+    "category": "Customers and commerce",
+    "title": "Record identity and creation time",
+    "origin": "api.airtable.com",
+    "access": "PAT data.records:read for selected base",
+    "docs": "https://airtable.com/developers/web/api/get-record",
+    "path": "/v0/{base}/{table}/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "createdTime"
+    ],
+    "query": [],
+    "inputs": [
+      "base",
+      "id",
+      "table"
+    ],
+    "method": "GET",
+    "route": "/v1/airtable-record",
+    "demo": false
+  },
+  {
+    "id": "square_payment",
+    "app": "Square",
+    "category": "Finance and retail",
+    "title": "Payment status and amount",
+    "origin": "connect.squareup.com",
+    "access": "OAuth PAYMENTS_READ or ORDERS_READ plus Square-Version",
+    "docs": "https://developer.squareup.com/reference/square",
+    "path": "/v2/payments/{id}",
+    "identity": "payment.id",
+    "match": "{id}",
+    "fields": [
+      "payment.id",
+      "payment.status",
+      "payment.amount_money.amount",
+      "payment.amount_money.currency"
+    ],
+    "query": [],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/square-payment",
+    "demo": false
+  },
+  {
+    "id": "square_order",
+    "app": "Square",
+    "category": "Finance and retail",
+    "title": "Order state and total",
+    "origin": "connect.squareup.com",
+    "access": "OAuth PAYMENTS_READ or ORDERS_READ plus Square-Version",
+    "docs": "https://developer.squareup.com/reference/square",
+    "path": "/v2/orders/{id}",
+    "identity": "order.id",
+    "match": "{id}",
+    "fields": [
+      "order.id",
+      "order.state",
+      "order.total_money.amount",
+      "order.total_money.currency"
+    ],
+    "query": [],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/square-order",
+    "demo": false
+  },
+  {
+    "id": "paypal_order",
+    "app": "PayPal",
+    "category": "Finance and retail",
+    "title": "Checkout order state",
+    "origin": "api-m.paypal.com",
+    "access": "Merchant OAuth access to the order or capture",
+    "docs": "https://developer.paypal.com/docs/api/orders/v2/",
+    "path": "/v2/checkout/orders/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "status",
+      "intent"
+    ],
+    "query": [],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/paypal-order",
+    "demo": false
+  },
+  {
+    "id": "paypal_capture",
+    "app": "PayPal",
+    "category": "Finance and retail",
+    "title": "Captured payment status",
+    "origin": "api-m.paypal.com",
+    "access": "Merchant OAuth access to the order or capture",
+    "docs": "https://developer.paypal.com/docs/api/orders/v2/",
+    "path": "/v2/payments/captures/{id}",
+    "identity": "id",
+    "match": "{id}",
+    "fields": [
+      "id",
+      "status",
+      "amount.value",
+      "amount.currency_code"
+    ],
+    "query": [],
+    "inputs": [
+      "id"
+    ],
+    "method": "GET",
+    "route": "/v1/paypal-capture",
+    "demo": false
+  },
+  {
+    "id": "quickbooks_invoice",
+    "app": "QuickBooks Online",
+    "category": "Finance and retail",
+    "title": "Invoice total and unpaid balance",
+    "origin": "quickbooks.api.intuit.com",
+    "access": "OAuth com.intuit.quickbooks.accounting; use a read-restricted broker",
+    "docs": "https://developer.intuit.com/app/developer/qbo/docs/api/accounting/all-entities/invoice",
+    "path": "/v3/company/{realm}/invoice/{id}",
+    "identity": "Invoice.Id",
+    "match": "{id}",
+    "fields": [
+      "Invoice.Id",
+      "Invoice.TotalAmt",
+      "Invoice.Balance",
+      "Invoice.CurrencyRef.value"
+    ],
+    "query": [],
+    "inputs": [
+      "id",
+      "realm"
+    ],
+    "method": "GET",
+    "route": "/v1/quickbooks-invoice",
+    "demo": false
+  },
+  {
+    "id": "quickbooks_bill",
+    "app": "QuickBooks Online",
+    "category": "Finance and retail",
+    "title": "Supplier bill balance",
+    "origin": "quickbooks.api.intuit.com",
+    "access": "OAuth com.intuit.quickbooks.accounting; use a read-restricted broker",
+    "docs": "https://developer.intuit.com/app/developer/qbo/docs/api/accounting/all-entities/invoice",
+    "path": "/v3/company/{realm}/bill/{id}",
+    "identity": "Bill.Id",
+    "match": "{id}",
+    "fields": [
+      "Bill.Id",
+      "Bill.TotalAmt",
+      "Bill.Balance",
+      "Bill.CurrencyRef.value"
+    ],
+    "query": [],
+    "inputs": [
+      "id",
+      "realm"
+    ],
+    "method": "GET",
+    "route": "/v1/quickbooks-bill",
+    "demo": false
+  },
+  {
+    "id": "espocrm.relationships",
+    "version": "1.0.0",
+    "entry": "connectors/espocrm.py",
+    "operations": [
+      "read"
+    ],
+    "transport": "injected-get",
+    "max_rows": 250,
+    "app": "EspoCRM",
+    "category": "Customers and commerce",
+    "title": "Read related records",
+    "inputs": [
+      "See connectors.espocrm.bind"
+    ],
+    "demo": false
+  }
+]</script>
+<script>
+const el=id=>document.getElementById(id),tools=JSON.parse(el('catalogue').textContent),q=el('q'),cat=el('cat'),mode=el('mode'),grid=el('grid');
+const unique=k=>[...new Set(tools.map(t=>t[k]))].sort();
+el('stats').textContent=`${tools.length} tools across ${unique('app').length} applications. Choose an app to inspect its tools.`;
+unique('category').forEach(c=>cat.add(new Option(c,c)));
+function add(parent,tag,text){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+function draw(){grid.replaceChildren();const rows=tools.filter(t=>(!cat.value||t.category===cat.value)&&(!mode.value||t.demo)&&q.value.toLowerCase().split(/\s+/).every(w=>[t.app,t.title,t.category,t.id,...(t.fields||[])].join(' ').toLowerCase().includes(w)));
+const apps=[...new Set(rows.map(r=>r.app))].sort();el('count').textContent=rows.length?`${apps.length} applications · ${rows.length} tools`:'No matches. Try a broader term or clear the filters.';
+for(const app of apps){const list=rows.filter(r=>r.app===app),box=add(grid,'details',''),heading=add(box,'summary','');add(heading,'b',list.length===1?'1 tool':list.length+' tools');add(heading,'small',list[0].category);add(heading,'h2',app);add(heading,'span',list[0].title+(list.length>1?' + more':''));box.open=apps.length===1;
+for(const t of list){const panel=add(box,'aside','');add(panel,'strong',t.demo?'PUBLIC DEMO · GET':'HOST ACCESS · GET');add(panel,'h2',t.title);add(panel,'code',t.id);add(panel,'div',t.access||'Host-authenticated relationship reader');add(panel,'code',t.origin?`GET ${t.origin}${t.path}`:t.entry);add(panel,'div','Inputs: '+t.inputs.join(', '));if(t.fields)add(panel,'div','Returns: '+t.fields.join(', '));const cmd=`python3 -m marketplace ${t.demo?'--public-demo '+t.id:t.id+' --json'}`;const code=add(panel,'code',cmd);add(panel,'button',t.demo?'Copy demo':'Copy inspection command').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(cmd);b.textContent='Copied'}catch{const s=window.getSelection();s.selectAllChildren(code);b.textContent='Selected: copy manually'}};if(t.docs){const a=add(panel,'a','API docs ↗');a.href=t.docs;a.target='_blank';a.rel='noopener noreferrer'}}}}
+q.oninput=cat.onchange=mode.onchange=draw;el('reset').onclick=()=>{q.value=cat.value=mode.value='';draw();q.focus()};draw();
+</script></html>
