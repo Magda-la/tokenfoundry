@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/assets/core.svg" width="100%" alt="TokenFoundry Core: One endpoint. Intelligence assembled on demand."/></p>
+![Magdala Labs | TokenFoundry Core](docs/assets/inclination.png)
 
 # TokenFoundry Core
 
